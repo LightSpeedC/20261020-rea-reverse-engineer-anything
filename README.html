@@ -45,7 +45,7 @@ footer{max-width:1600px;margin:0 auto;padding:18px 30px 30px;}
 <div class="titlebar"><div class="inner">
 <h1>REA と逆解析ツールの調査</h1>
 <p class="lead">AI エージェント向けの逆解析ツールキット REA（Reverse Engineer Anything）と、Ghidra・IDA Pro・Binary Ninja・Hopper など、REA が使う／並ぶツールの全体像</p>
-<p class="date">📅 作成: 2026-10-20 / 更新: 2026-10-20</p>
+<p class="date">📅 作成: 2026-10-20 / 更新: 2026-11-08</p>
 </div></div>
 <div class="wrap">
 <a class="back-home" href="../" title="親サイト">⌂</a>
@@ -123,6 +123,16 @@ npm install --global rea-agents   # CLI として rea を入れる。更新は r
 <li><strong>精度を最優先するなら</strong> IDA Pro。<strong>Mac で手軽に</strong>なら Hopper。<strong>スクリプトで自動化</strong>なら Binary Ninja・Rizin</li>
 <li><strong>.NET・Java・Android</strong> は専用デコンパイラ（ILSpy・jadx）のほうが元のソースに近く戻る。REA もこの種の対象を扱う</li>
 </ul>
+<h2>Java のデコンパイラ（REA の外で併用）</h2>
+<p>REA には Java のクラスファイルをソースに戻す専用の道具が無い。jar・war・ear は、次の 2 つを <code>java -jar</code> で直に使う。どちらも jar 1 つで、Java 21 で動く。片方でうまく戻らないメソッドは、もう片方で試す。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>ツール</th><th>版</th><th>置き場</th><th>特徴</th></tr></thead>
+<tbody>
+<tr><td class="nowrap"><a href="https://github.com/Vineflower/vineflower">Vineflower</a></td><td class="nowrap">1.12.0</td><td class="nowrap"><code>C:/Tools/reverse-engineering/vineflower/</code></td><td>更新が続いている。record・switch 式など新しい構文に強い。Java 17 以上が要る</td></tr>
+<tr><td class="nowrap"><a href="https://github.com/leibnitz27/cfr">CFR</a></td><td class="nowrap">0.152</td><td class="nowrap"><code>C:/Tools/reverse-engineering/cfr/</code></td><td>古くから使われ実績がある。リリースは 2021 年の 0.152 が最後</td></tr>
+</tbody></table></div>
+<pre><code class="language-shell">java -jar C:/Tools/reverse-engineering/vineflower/vineflower-1.12.0.jar &lt;入力.jar&gt; &lt;出力フォルダ&gt;
+java -jar C:/Tools/reverse-engineering/cfr/cfr-0.152.jar &lt;入力.jar&gt; --outputdir &lt;出力フォルダ&gt;</code></pre>
 </section>
 
 <section class="ch05" id="ch05">
